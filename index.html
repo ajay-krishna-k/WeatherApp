@@ -128,15 +128,33 @@
                     let wind = data.wind.speed;
                     console.log(wind);
 
-                    let descriptn = data.weather[0].main;
-                    console.log(descriptn);
+                    let descriptn = data.weather[0].description;
 
-                    let temp = data.main.temp;
-                    temp = eval((temp - 273.15));
-                    temperature = temp.toFixed(1);
-                    console.log(temperature);
+descriptn = descriptn.charAt(0).toUpperCase()
+    + descriptn.slice(1);
 
-                    var date = Date();
+const temperature = (data.main.temp - 273.15).toFixed(1);
+
+const feelsLike = (data.main.feels_like - 273.15).toFixed(1);
+
+console.log(descriptn);
+console.log(temperature);
+console.log(feelsLike);
+
+                    const localTime = new Date(
+    (data.dt + data.timezone) * 1000
+);
+
+const date = localTime.toLocaleString('en-IN', {
+    timeZone: 'UTC',
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true
+});
                     console.log(date);
 
                     climate = data.weather[0].main;   
@@ -188,7 +206,7 @@
                             <div class="card-left " id="result">
                                 <div class="cabo p-4">
                                     <h1 class="head1 ms-5"> ${temperature}<sup>o</sup>C</h1>
-                                    <h5 class="head1 ms-5 mt-5">feels like ${temperature}<sup>o</sup>C</h5>
+                                    <h5 class="head1 ms-5 mt-5">Feels like ${temperature}<sup>o</sup>C</h5>
                                     <h5 class="head1 ms-5 mt-3">${cname}</h5>
                                     <h5 class="head1 ms-5 mt-3">${descriptn}</h5>
                                     <h5 class="head1 ms-5 mt-3">${date}</h5>
@@ -203,8 +221,8 @@
                                     <h3 class="head1 mb-5 text-center">Weather Details</h3>
                                     <h4 class="card-sub mb-3">Country : ${cntryName}</h4>
                                     <h4 class="card-sub mb-3">Humidity : ${humidity}% </h4>
-                                    <h4 class="card-sub mb-3">Wind : ${wind}m/s </h4>
-                                    <h4 class="card-sub mb-3">Pressure : ${pressure}Pa</h4>
+                                    <h4 class="card-sub mb-3">Wind : ${(wind * 3.6).toFixed(1)}km/h </h4>
+                                    <h4 class="card-sub mb-3">Pressure : ${pressure}hPa</h4>
                                 </div>
                             </div>
                         </div>
